@@ -2,7 +2,7 @@
 import { use, useState } from "react";
 import PlayerCard from "./PlayerCard";
 
-const Players = ({ dataPromise }) => {
+const Players = ({ dataPromise, coin, setCoin }) => {
     const [selectedBtn, setSelectedBtn] = useState('available')
 
     const playerRes = use(dataPromise);
@@ -45,6 +45,8 @@ const Players = ({ dataPromise }) => {
                         {players.map((player, index) => (
                             <PlayerCard
                                 key={index}
+                                coin={coin}
+                                setCoin={setCoin}
                                 player={player}
                             />
                         ))}

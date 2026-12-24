@@ -4,7 +4,7 @@ import { FaBars, FaXmark } from "react-icons/fa6";
 import logo from "../../assets/logo.png";
 import currency from "../../assets/currency.png";
 
-const Navbar = () => {
+const Navbar = ({coin}) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
@@ -45,7 +45,7 @@ const Navbar = () => {
 
           {/* Coin Balance */}
           <button className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-gray-50 transition">
-            <span>0 Coin</span>
+            <span>{coin} Coin</span>
             <img
               src={currency}
               alt="Coin"
@@ -59,7 +59,7 @@ const Navbar = () => {
 
           {/* Coin Balance */}
           <button className="flex items-center gap-2 border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold">
-            <span>0 Coin</span>
+            <span>{coin} Coin</span>
             <img
               src={currency}
               alt="Coin"

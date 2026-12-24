@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import './App.css';
 import Banner from './components/Banner/Banner';
 import Navbar from './components/Navbar/Navbar';
@@ -7,17 +7,20 @@ import axios from 'axios';
 
 function App() {
 
+  const [coin, setCoin] = useState(10000000);
+
   const dataPromise = axios.get('/data.json');
 
   return (
     <>
       <header className='min-h-screen'>
-        <Navbar></Navbar>
+        <Navbar coin={coin}></Navbar>
         <Banner></Banner>
       </header>
       <main>
-        <Suspense fallback={<span className="loading loading-spinner loading-lg"></span>}>
-        <Players dataPromise={dataPromise}></Players>
+        <Suspense fallback={
+          <div className='w-full flex justify-center mt-20'><span className="loading loading-spinner loading-lg"></span></div>}>
+        <Players dataPromise={dataPromise} coin={coin} setCoin={setCoin}></Players>
         </Suspense>
       </main>
     </>

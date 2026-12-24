@@ -1,7 +1,10 @@
 
+import { useState } from "react";
 import { FaUser, FaFlag, FaStar } from "react-icons/fa";
 
-const PlayerCard = ({ player }) => {
+const PlayerCard = ({ player, coin, setCoin }) => {
+    const [isSelected, setIsSelected] = useState(false);
+
     const {
         playerName,
         playerCountry,
@@ -12,6 +15,18 @@ const PlayerCard = ({ player }) => {
         price,
         playerImg
     } = player;
+
+    const handleChoosePlayer = () => {
+        const newCoin = coin - player.price;
+        if (newCoin >= 0) {
+            setCoin(newCoin);
+        } else {
+            alert("You don't have enought coin!!");
+            return;
+        }
+
+        setIsSelected(true);
+    }
 
     return (
         <div className="border border-gray-200 rounded-xl p-4 hover:shadow-lg transition duration-300">
@@ -96,8 +111,10 @@ const PlayerCard = ({ player }) => {
                     Price: ${price.toLocaleString()}
                 </p>
 
-                <button className="border border-gray-300 rounded-lg px-3 py-2 text-xs font-medium hover:bg-[#DFFF00] hover:border-[#DFFF00] transition whitespace-nowrap">
-                    Choose Player
+                <button
+                    onClick={handleChoosePlayer}
+                    className={`border border-gray-300 rounded-lg px-3 py-2 text-xs font-medium ${isSelected ? 'opacity-50' : 'hover:bg-[#DFFF00] hover:border-[#DFFF00]'} transition whitespace-nowrap`} disabled={isSelected}>
+                    {isSelected ? 'Selected' : 'Choose Player'}
                 </button>
 
             </div>
