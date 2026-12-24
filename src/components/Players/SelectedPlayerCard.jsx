@@ -1,5 +1,6 @@
 
 import { FaTrash } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const SelectedPlayerCard = ({ player, coin, setCoin, selectedPlayers, setSelectedPlayers }) => {
     const deletePlayer = (dltPlayer) => {
@@ -7,6 +8,7 @@ const SelectedPlayerCard = ({ player, coin, setCoin, selectedPlayers, setSelecte
         setSelectedPlayers([...filteredPlayer]);
         const newCoin = coin + dltPlayer.price;
         setCoin(newCoin);
+        toast('Your Player Successfully Deleted!!')
     }
 
     return (

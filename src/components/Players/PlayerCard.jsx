@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { FaUser, FaFlag, FaStar } from "react-icons/fa";
+import { toast } from "react-toastify";
 
 const PlayerCard = ({ player, coin, setCoin, selectedPlayers, setSelectedPlayers }) => {
     const [isSelected, setIsSelected] = useState(false);
@@ -20,8 +20,9 @@ const PlayerCard = ({ player, coin, setCoin, selectedPlayers, setSelectedPlayers
         const newCoin = coin - player.price;
         if (newCoin >= 0) {
             setCoin(newCoin);
+            toast.success('You Player Added Successfully')
         } else {
-            alert("You don't have enought coin!!");
+            toast.warn("You Don't Have Enough Coin!!");
             return;
         }
 
