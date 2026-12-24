@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { FaUser, FaFlag, FaStar } from "react-icons/fa";
 
-const PlayerCard = ({ player, coin, setCoin }) => {
+const PlayerCard = ({ player, coin, setCoin, selectedPlayers, setSelectedPlayers }) => {
     const [isSelected, setIsSelected] = useState(false);
 
     const {
@@ -26,6 +26,7 @@ const PlayerCard = ({ player, coin, setCoin }) => {
         }
 
         setIsSelected(true);
+        setSelectedPlayers([...selectedPlayers, player])
     }
 
     return (

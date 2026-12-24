@@ -1,14 +1,15 @@
 
 import { use, useState } from "react";
 import PlayerCard from "./PlayerCard";
+import SelectedPlayerCard from "./SelectedPlayerCard";
+import { FaUsers } from "react-icons/fa";
 
 const Players = ({ dataPromise, coin, setCoin }) => {
-    const [selectedBtn, setSelectedBtn] = useState('available')
+    const [selectedBtn, setSelectedBtn] = useState('available');
+    const [selectedPlayers, setSelectedPlayers] = useState([]);
 
     const playerRes = use(dataPromise);
     const players = playerRes.data;
-
-    console.log(selectedBtn)
 
     return (
         <section className="max-w-6xl mx-auto px-4 py-10">
@@ -17,7 +18,7 @@ const Players = ({ dataPromise, coin, setCoin }) => {
             <div className="flex items-center justify-between mb-8">
 
                 <h2 className="text-xl font-bold text-gray-900">
-                    Available Players
+                    {selectedBtn === 'selected' ? `Selected Player (${selectedPlayers.length}/${players.length})` : 'Available Players'}
                 </h2>
 
                 {/* Tabs - Static */}
@@ -31,7 +32,7 @@ const Players = ({ dataPromise, coin, setCoin }) => {
                     <button
                         onClick={() => setSelectedBtn('selected')}
                         className={`${selectedBtn === 'selected' ? 'bg-[#DFFF00] text-black' : 'bg-white text-gray-500'} px-5 py-2 text-sm font-semibold`}>
-                        Selected (0)
+                        Selected ({selectedPlayers.length})
                     </button>
                 </div>
 
@@ -47,12 +48,41 @@ const Players = ({ dataPromise, coin, setCoin }) => {
                                 key={index}
                                 coin={coin}
                                 setCoin={setCoin}
+                                selectedPlayers={selectedPlayers}
+                                setSelectedPlayers={setSelectedPlayers}
                                 player={player}
                             />
                         ))}
 
                     </div> :
-                    <></>
+                    <div>
+                        {selectedPlayers.length === 0 ?
+                        <div className="flex flex-col items-center justify-center text-center py-10 px-5 border border-dashed border-gray-300 rounded-xl bg-gray-50">
+
+            <div className="w-14 h-14 flex items-center justify-center rounded-full bg-gray-200 mb-4">
+                <FaUsers className="text-2xl text-gray-500" />
+            </div>
+
+            <h3 className="text-base font-bold text-gray-800 mb-1">
+                No Players Added Yet!
+            </h3>
+
+            <p className="text-sm text-gray-500 max-w-xs">
+                You haven't selected any players for your dream team.
+                Start adding players to build your ultimate cricket squad!
+            </p>
+
+        </div> : selectedPlayers.map((player, index) => (
+                            <SelectedPlayerCard
+                                key={index}
+                                coin={coin}
+                                setCoin={setCoin}
+                                selectedPlayers={selectedPlayers}
+                                setSelectedPlayers={setSelectedPlayers}
+                                player={player}
+                            />
+                        ))}
+                    </div>
             }
 
         </section >
