@@ -3,6 +3,7 @@ import './App.css';
 import Banner from './components/Banner/Banner';
 import Navbar from './components/Navbar/Navbar';
 import Players from './components/Players/Players';
+import Footer from './components/Footer/Footer';
 import axios from 'axios';
 import { ToastContainer } from 'react-toastify';
 
@@ -14,7 +15,7 @@ function App() {
 
   return (
     <>
-      <header className='min-h-screen'>
+      <header>
         <Navbar coin={coin}></Navbar>
         <Banner></Banner>
       </header>
@@ -24,6 +25,7 @@ function App() {
         <Players dataPromise={dataPromise} coin={coin} setCoin={setCoin}></Players>
         </Suspense>
       </main>
+      <Footer />
 
       <ToastContainer />
     </>
